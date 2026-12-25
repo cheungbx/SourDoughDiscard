@@ -1,0 +1,789 @@
+<div class="sourdough-calc-wrapper">
+<style>
+  .sourdough-calc-wrapper {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Inter", sans-serif;
+    color: #333;
+    line-height: 1.6;
+    margin: 20px 0;
+  }
+  .sourdough-calc-wrapper *, .sourdough-calc-wrapper *::before, .sourdough-calc-wrapper *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  .sourdough-calc-wrapper .container {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+  .sourdough-calc-wrapper header {
+    background: #8B5A2B;
+    color: white;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+  }
+  .sourdough-calc-wrapper .lang-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+  }
+  .sourdough-calc-wrapper .lang-switcher {
+    display: inline-flex;
+    background: rgba(58, 34, 12, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .sourdough-calc-wrapper .lang-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 5px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .sourdough-calc-wrapper .lang-btn.active {
+    background: #fff;
+    color: #5a3e1b;
+  }
+  .sourdough-calc-wrapper header h1 {
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+  }
+  .sourdough-calc-wrapper header p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+  }
+  .sourdough-calc-wrapper .content {
+    padding: 28px 24px;
+  }
+  .sourdough-calc-wrapper .form-group {
+    margin-bottom: 22px;
+  }
+  .sourdough-calc-wrapper label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #5a3e1b;
+  }
+  .sourdough-calc-wrapper .wt-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .sourdough-calc-wrapper .wt-label-row label {
+    margin-bottom: 0;
+  }
+  .sourdough-calc-wrapper .wt-badge {
+    background: #faf6f0;
+    border: 1px solid #e0c9a0;
+    color: #5a3e1b;
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .sourdough-calc-wrapper input[type="number"],
+  .sourdough-calc-wrapper select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1.1rem;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    transition: border-color 0.3s;
+    background: #fff;
+  }
+  .sourdough-calc-wrapper input[type="number"]:focus,
+  .sourdough-calc-wrapper select:focus {
+    outline: none;
+    border-color: #8B5A2B;
+  }
+  .sourdough-calc-wrapper .slider-box {
+    margin-top: 12px;
+    background: #faf6f0;
+    border: 1px solid #eadbc2;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .sourdough-calc-wrapper input[type="range"] {
+    width: 100%;
+    accent-color: #8B5A2B;
+    cursor: pointer;
+  }
+  .sourdough-calc-wrapper .slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: #7a5c38;
+    margin-top: 6px;
+  }
+  .sourdough-calc-wrapper .result-box {
+    margin-top: 24px;
+    border-top: 2px dashed #e0c9a0;
+    padding-top: 24px;
+  }
+  .sourdough-calc-wrapper .result-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .sourdough-calc-wrapper .result-box h2 {
+    color: #8B5A2B;
+    font-size: 1.4rem;
+    margin: 0;
+  }
+  .sourdough-calc-wrapper button.copy-btn {
+    padding: 9px 16px;
+    background: #5a3e1b;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .sourdough-calc-wrapper button.copy-btn:hover {
+    background: #3f2b12;
+  }
+  .sourdough-calc-wrapper .ingredients {
+    background: #faf6f0;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 22px;
+  }
+  .sourdough-calc-wrapper .ingredients h3 {
+    margin-bottom: 12px;
+    color: #5a3e1b;
+  }
+  .sourdough-calc-wrapper .ingredients ul {
+    list-style: none;
+  }
+  .sourdough-calc-wrapper .ingredients li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sourdough-calc-wrapper .ingredients li:last-child {
+    border-bottom: none;
+  }
+  .sourdough-calc-wrapper .total-weight-row {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #5a3e1b;
+    color: #fff;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.05rem;
+  }
+  .sourdough-calc-wrapper .steps ol {
+    padding-left: 22px;
+  }
+  .sourdough-calc-wrapper .steps li {
+    margin-bottom: 10px;
+  }
+  .sourdough-calc-wrapper .note {
+    background: #fff8e7;
+    border-left: 4px solid #e6b800;
+    padding: 12px 16px;
+    margin-top: 20px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+  }
+  .sourdough-calc-wrapper .footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 0.85rem;
+    color: #888;
+    background: #f9f5eb;
+  }
+</style>
+
+<div class="container">
+  <header>
+    <div class="lang-bar">
+      <div class="lang-switcher" role="group" aria-label="Language Switcher">
+        <button class="lang-btn active" id="sd-lang-zh" onclick="setDiscardLanguage('zh')" type="button">繁體中文</button>
+        <button class="lang-btn" id="sd-lang-en" onclick="setDiscardLanguage('en')" type="button">English</button>
+      </div>
+    </div>
+    <h1 id="sd-title">酸種棄種食譜計算器<br />Sourdough Discard Recipes</h1><!--more-->
+    <div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEieEjBEMTt3e6Y-zQRHN5AK4rwZ7bI8fVmzdyPvs4F-fPKk73_LWoqCjqUCPMVFnyFyenBtWUUsb6tsN3dSxY9-mKF0VHGcrhMXcyHlrQoOGqt56jvWhLbEzfqnUuvCcGp8ogEkhrziNa-BbemJ1VcbNrPe6rkcRiHKfI7G6yx1yvTueDs0XgIO5qyrSmc/s1168/starter%20waste.jpg" style="margin-left: 1em; margin-right: 1em;"><img border="0" data-original-height="784" data-original-width="1168" height="430" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEieEjBEMTt3e6Y-zQRHN5AK4rwZ7bI8fVmzdyPvs4F-fPKk73_LWoqCjqUCPMVFnyFyenBtWUUsb6tsN3dSxY9-mKF0VHGcrhMXcyHlrQoOGqt56jvWhLbEzfqnUuvCcGp8ogEkhrziNa-BbemJ1VcbNrPe6rkcRiHKfI7G6yx1yvTueDs0XgIO5qyrSmc/w640-h430/starter%20waste.jpg" width="640" /></a></div><br />
+    <p id="sd-subtitle">輸入棄種重量或拖動滑桿，即時產生班戟、窩夫、雞蛋仔、曲奇、披薩配方</p>
+  </header>
+
+  <div class="content">
+    <div class="form-group">
+      <div class="wt-label-row">
+        <label id="sd-wt-label" for="discard-wt">酸種棄種重量（公克）</label>
+        <span class="wt-badge" id="sd-wt-badge">100 g</span>
+      </div>
+      <input id="discard-wt" max="2000" min="1" oninput="syncDiscardFromInput()" placeholder="例如：100" type="number" value="100" />
+      <div class="slider-box">
+        <input id="discard-wt-slider" max="300" min="25" oninput="syncDiscardFromSlider(this.value)" step="25" type="range" value="100" />
+        <div class="slider-ticks">
+          <span>25g</span>
+          <span>100g</span>
+          <span>150g</span>
+          <span>200g</span>
+          <span>250g</span>
+          <span>300g</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label id="sd-select-label" for="recipe-select">想製作什麼？</label>
+      <select id="recipe-select" onchange="generateBloggerRecipe()">
+        <option value="pancake">班戟（Pancakes）</option>
+        <option value="waffle">窩夫（Waffles）</option>
+        <option value="eggwaffle">雞蛋仔（港式）</option>
+        <option value="cookie">朱古力曲奇</option>
+        <option value="pizza">披薩餅底（Pizza Crust）</option>
+      </select>
+    </div>
+
+    <div class="result-box" id="blogger-result">
+      <div class="result-header">
+        <h2 id="blog-title"></h2>
+        <button class="copy-btn" id="sd-copy-btn" onclick="copyDiscardRecipe()" type="button">複製食譜</button>
+      </div>
+      <div class="ingredients">
+        <h3 id="sd-ing-heading">材料（已按比例計算）</h3>
+        <ul id="blog-ingredients"></ul>
+        <div class="total-weight-row">
+          <span id="sd-total-label">預估總重量</span>
+          <span id="blog-total-weight">0 g</span>
+        </div>
+      </div>
+      <div class="steps">
+        <h3 id="sd-steps-heading">做法</h3>
+        <ol id="blog-steps"></ol>
+      </div>
+      <div class="note" id="blog-note"></div>
+    </div>
+  </div>
+
+  <div class="footer" id="sd-footer">
+    適合 Blogger 單頁使用｜假設酸種為 100% 水合（等量麵粉+水），每隻雞蛋約 50g
+  </div>
+</div>
+
+<script>
+(function() {
+  const DEG = '\u00b0';
+  let currentLang = 'zh';
+  let lastCopiedText = '';
+
+  function decodeEntities(str) {
+    if (!str || str.indexOf('&') === -1) return String(str || '');
+    const ta = document.createElement('textarea');
+    let current = String(str);
+    for (let i = 0; i < 2; i++) {
+      ta.innerHTML = current;
+      const next = ta.value;
+      if (next === current) break;
+      current = next;
+    }
+    return current;
+  }
+
+  const uiText = {
+    zh: {
+      title: '酸種棄種食譜計算器<br />Sourdough Discard Recipes',
+      subtitle: '輸入棄種重量或拖動滑桿，即時產生班戟、窩夫、雞蛋仔、曲奇、披薩配方',
+      wtLabel: '酸種棄種重量（公克）',
+      wtPlaceholder: '例如：100',
+      selectLabel: '想製作什麼？',
+      copyBtn: '複製食譜',
+      copiedBtn: '\u2713 已複製',
+      ingHeading: '材料（已按比例計算）',
+      totalLabel: '預估總重量',
+      stepsHeading: '做法',
+      notePrefix: '小提示：',
+      copyIngredientsLabel: '材料',
+      copyTotalLabel: '預估總重量',
+      copyStepsLabel: '做法',
+      copyNoteLabel: '小提示',
+      footer: '適合 Blogger 單頁使用｜假設酸種為 100% 水合（等量麵粉+水），每隻雞蛋約 50g',
+      options: {
+        pancake: '班戟（Pancakes）',
+        waffle: '窩夫（Waffles）',
+        eggwaffle: '雞蛋仔（港式）',
+        cookie: '朱古力曲奇',
+        pizza: '披薩餅底（Pizza Crust）'
+      }
+    },
+    en: {
+      title: 'Sourdough Discard Recipes<br />Calculator',
+      subtitle: 'Type a discard weight or drag the slider to update recipes instantly',
+      wtLabel: 'Sourdough Discard Weight (grams)',
+      wtPlaceholder: 'e.g. 100',
+      selectLabel: 'What would you like to make?',
+      copyBtn: 'Copy Recipe',
+      copiedBtn: '\u2713 Copied',
+      ingHeading: 'Ingredients (Scaled)',
+      totalLabel: 'Est. Total Weight',
+      stepsHeading: 'Instructions',
+      notePrefix: 'Tip: ',
+      copyIngredientsLabel: 'Ingredients',
+      copyTotalLabel: 'Est. Total Weight',
+      copyStepsLabel: 'Instructions',
+      copyNoteLabel: 'Tip',
+      footer: 'Designed for single-post Blogger embeds | Assumes 100% hydration starter (equal flour + water), ~50g per egg',
+      options: {
+        pancake: 'Pancakes',
+        waffle: 'Waffles',
+        eggwaffle: 'Hong Kong Egg Waffles',
+        cookie: 'Chocolate Chip Cookies',
+        pizza: 'Pizza Crust'
+      }
+    }
+  };
+
+  const sdRecipes = {
+    pancake: {
+      baseDiscard: 200,
+      zh: {
+        name: '酸種班戟',
+        titleFmt: (wt) => `酸種班戟（使用 ${wt}g 棄種）`,
+        ingredients: [
+          { name: '酸種棄種', base: 200, unit: 'g', type: 'weight' },
+          { name: '中筋麵粉', base: 140, unit: 'g', type: 'weight' },
+          { name: '牛奶', base: 160, unit: 'g', type: 'weight' },
+          { name: '雞蛋', base: 1, unit: '隻（約50g）', type: 'egg', weightEach: 50 },
+          { name: '砂糖', base: 25, unit: 'g', type: 'weight' },
+          { name: '融化牛油', base: 30, unit: 'g', type: 'weight' },
+          { name: '泡打粉', base: 6, unit: 'g', type: 'weight' },
+          { name: '梳打粉', base: 2, unit: 'g', type: 'weight' },
+          { name: '鹽', base: 3, unit: 'g', type: 'weight' },
+          { name: '雲呢拿精（可選）', base: 5, unit: 'g', type: 'weight' }
+        ],
+        steps: [
+          '將酸種棄種、牛奶、雞蛋、融化牛油、砂糖及雲呢拿精混合攪勻。',
+          '另碗混合麵粉、泡打粉、梳打粉及鹽。',
+          '把乾材料倒入濕材料，輕輕拌勻至剛好無乾粉即可（可留少許小粒）。',
+          '靜置5-10分鐘。',
+          '熱平底鑊，掃薄油，以中火每塊倒約55-60g麵糊。',
+          '待表面出現氣泡、邊緣定型後翻面，再煎1-2分鐘至金黃。'
+        ],
+        note: '建議使用較新鮮的棄種（1-7日內）。麵糊不要過度攪拌，否則班戟會韌。'
+      },
+      en: {
+        name: 'Sourdough Discard Pancakes',
+        titleFmt: (wt) => `Sourdough Discard Pancakes (${wt}g discard)`,
+        ingredients: [
+          { name: 'Sourdough discard', base: 200, unit: 'g', type: 'weight' },
+          { name: 'All-purpose flour', base: 140, unit: 'g', type: 'weight' },
+          { name: 'Milk', base: 160, unit: 'g', type: 'weight' },
+          { name: 'Egg', base: 1, unit: 'large (~50g)', type: 'egg', weightEach: 50 },
+          { name: 'Granulated sugar', base: 25, unit: 'g', type: 'weight' },
+          { name: 'Melted butter', base: 30, unit: 'g', type: 'weight' },
+          { name: 'Baking powder', base: 6, unit: 'g', type: 'weight' },
+          { name: 'Baking soda', base: 2, unit: 'g', type: 'weight' },
+          { name: 'Salt', base: 3, unit: 'g', type: 'weight' },
+          { name: 'Vanilla extract (optional)', base: 5, unit: 'g', type: 'weight' }
+        ],
+        steps: [
+          'Whisk together discard, milk, egg, melted butter, sugar, and vanilla extract.',
+          'In a separate bowl, combine flour, baking powder, baking soda, and salt.',
+          'Fold dry ingredients into wet until just combined (a few small lumps are fine).',
+          'Rest for 5-10 minutes.',
+          'Heat a skillet over medium heat with a light coat of oil; scoop ~55-60g batter per pancake.',
+          'Flip when bubbles form on top and edges set; cook 1-2 minutes more until golden.'
+        ],
+        note: 'Fresher discard (1-7 days old) tastes best. Avoid overmixing so pancakes stay tender.'
+      }
+    },
+    waffle: {
+      baseDiscard: 200,
+      zh: {
+        name: '酸種窩夫',
+        titleFmt: (wt) => `酸種窩夫（使用 ${wt}g 棄種）`,
+        ingredients: [
+          { name: '酸種棄種', base: 200, unit: 'g', type: 'weight' },
+          { name: '中筋麵粉', base: 160, unit: 'g', type: 'weight' },
+          { name: '牛奶或乳酪奶', base: 220, unit: 'g', type: 'weight' },
+          { name: '雞蛋', base: 2, unit: '隻', type: 'egg', weightEach: 50 },
+          { name: '砂糖', base: 40, unit: 'g', type: 'weight' },
+          { name: '融化牛油或植物油', base: 60, unit: 'g', type: 'weight' },
+          { name: '泡打粉', base: 8, unit: 'g', type: 'weight' },
+          { name: '梳打粉', base: 2.5, unit: 'g', type: 'weight' },
+          { name: '鹽', base: 3, unit: 'g', type: 'weight' },
+          { name: '雲呢拿精', base: 5, unit: 'g', type: 'weight' }
+        ],
+        steps: [
+          '混合酸種、牛奶、雞蛋、油、砂糖及雲呢拿精至均勻。',
+          '加入麵粉、泡打粉、梳打粉及鹽，拌至剛好混合（不要過度）。',
+          '預熱窩夫機並掃油。',
+          '倒入適量麵糊，烤至金黃酥脆（約3-5分鐘，視機器而定）。',
+          '取出後可稍放網架保持脆度。'
+        ],
+        note: '想更脆可將蛋白分開打發後拌入。可加入朱古力粒或藍莓。'
+      },
+      en: {
+        name: 'Sourdough Discard Waffles',
+        titleFmt: (wt) => `Sourdough Discard Waffles (${wt}g discard)`,
+        ingredients: [
+          { name: 'Sourdough discard', base: 200, unit: 'g', type: 'weight' },
+          { name: 'All-purpose flour', base: 160, unit: 'g', type: 'weight' },
+          { name: 'Milk or buttermilk', base: 220, unit: 'g', type: 'weight' },
+          { name: 'Eggs', base: 2, unit: 'large', type: 'egg', weightEach: 50 },
+          { name: 'Granulated sugar', base: 40, unit: 'g', type: 'weight' },
+          { name: 'Melted butter or oil', base: 60, unit: 'g', type: 'weight' },
+          { name: 'Baking powder', base: 8, unit: 'g', type: 'weight' },
+          { name: 'Baking soda', base: 2.5, unit: 'g', type: 'weight' },
+          { name: 'Salt', base: 3, unit: 'g', type: 'weight' },
+          { name: 'Vanilla extract', base: 5, unit: 'g', type: 'weight' }
+        ],
+        steps: [
+          'Whisk discard, milk, eggs, oil/butter, sugar, and vanilla until smooth.',
+          'Stir in flour, baking powder, baking soda, and salt until just combined.',
+          'Preheat waffle iron and lightly grease.',
+          'Pour batter and cook until crisp and golden (about 3-5 minutes depending on iron).',
+          'Transfer briefly to a wire rack to keep crisp.'
+        ],
+        note: 'Fold in whipped egg whites for extra crispness. Chocolate chips or blueberries work great.'
+      }
+    },
+    eggwaffle: {
+      baseDiscard: 150,
+      zh: {
+        name: '酸種雞蛋仔',
+        titleFmt: (wt) => `酸種雞蛋仔（使用 ${wt}g 棄種）`,
+        ingredients: [
+          { name: '酸種棄種', base: 150, unit: 'g', type: 'weight' },
+          { name: '低筋麵粉', base: 100, unit: 'g', type: 'weight' },
+          { name: '玉米澱粉', base: 25, unit: 'g', type: 'weight' },
+          { name: '雞蛋', base: 2, unit: '隻', type: 'egg', weightEach: 50 },
+          { name: '砂糖', base: 55, unit: 'g', type: 'weight' },
+          { name: '牛奶', base: 80, unit: 'g', type: 'weight' },
+          { name: '植物油', base: 30, unit: 'g', type: 'weight' },
+          { name: '泡打粉', base: 5, unit: 'g', type: 'weight' },
+          { name: '雲呢拿精（可選）', base: 3, unit: 'g', type: 'weight' }
+        ],
+        steps: [
+          '雞蛋與砂糖先攪至糖溶，加入牛奶、油及酸種棄種混合。',
+          '過篩加入低筋麵粉、玉米澱粉及泡打粉，拌至順滑無粉粒。',
+          '靜置15-20分鐘讓泡打粉發揮作用。',
+          `預熱雞蛋仔模具（約160-175${DEG}C），掃薄油。`,
+          '倒入麵糊約八分滿，蓋上並翻轉模具。',
+          '烤約3-4分鐘至金黃，取出後可用冷風吹數秒讓外皮更脆。'
+        ],
+        note: '需要雞蛋仔專用模具。喜歡空心一點可減少麵糊量。可加入朱古力粒。'
+      },
+      en: {
+        name: 'Sourdough Discard Egg Waffles',
+        titleFmt: (wt) => `Sourdough Discard Egg Waffles (${wt}g discard)`,
+        ingredients: [
+          { name: 'Sourdough discard', base: 150, unit: 'g', type: 'weight' },
+          { name: 'Cake/low-protein flour', base: 100, unit: 'g', type: 'weight' },
+          { name: 'Cornstarch', base: 25, unit: 'g', type: 'weight' },
+          { name: 'Eggs', base: 2, unit: 'large', type: 'egg', weightEach: 50 },
+          { name: 'Granulated sugar', base: 55, unit: 'g', type: 'weight' },
+          { name: 'Milk', base: 80, unit: 'g', type: 'weight' },
+          { name: 'Vegetable oil', base: 30, unit: 'g', type: 'weight' },
+          { name: 'Baking powder', base: 5, unit: 'g', type: 'weight' },
+          { name: 'Vanilla extract (optional)', base: 3, unit: 'g', type: 'weight' }
+        ],
+        steps: [
+          'Whisk eggs and sugar until dissolved, then mix in milk, oil, and discard.',
+          'Sift in flour, cornstarch, and baking powder; whisk until smooth.',
+          'Rest 15-20 minutes so the leavening activates.',
+          `Preheat egg waffle mold (~160-175${DEG}C) and lightly oil.`,
+          'Fill about 80% full, close, and flip the mold.',
+          'Bake 3-4 minutes until golden; cool briefly with airflow for a crisper shell.'
+        ],
+        note: 'Requires an egg waffle pan. Use slightly less batter for airier puffs.'
+      }
+    },
+    cookie: {
+      baseDiscard: 120,
+      zh: {
+        name: '酸種朱古力曲奇',
+        titleFmt: (wt) => `酸種朱古力曲奇（使用 ${wt}g 棄種）`,
+        ingredients: [
+          { name: '酸種棄種', base: 120, unit: 'g', type: 'weight' },
+          { name: '無鹽牛油（室溫或融化）', base: 115, unit: 'g', type: 'weight' },
+          { name: '黃糖', base: 140, unit: 'g', type: 'weight' },
+          { name: '白砂糖', base: 50, unit: 'g', type: 'weight' },
+          { name: '雞蛋', base: 1, unit: '隻 + 1隻蛋黃', type: 'egg', weightEach: 68 },
+          { name: '雲呢拿精', base: 5, unit: 'g', type: 'weight' },
+          { name: '中筋麵粉', base: 220, unit: 'g', type: 'weight' },
+          { name: '梳打粉', base: 4, unit: 'g', type: 'weight' },
+          { name: '泡打粉', base: 2, unit: 'g', type: 'weight' },
+          { name: '鹽', base: 3, unit: 'g', type: 'weight' },
+          { name: '朱古力粒／碎', base: 180, unit: 'g', type: 'weight' }
+        ],
+        steps: [
+          '牛油與黃糖、白砂糖攪至乳霜狀。',
+          '加入酸種棄種、雞蛋、蛋黃及雲呢拿精拌勻。',
+          '過篩加入麵粉、梳打粉、泡打粉及鹽，拌至剛好混合。',
+          '加入朱古力粒拌勻。',
+          '麵團冷藏至少1小時（最好2-12小時），效果更佳。',
+          `預熱焗爐180-190${DEG}C，將麵團分成約40-50g小球，放焗盤。`,
+          '焗12-15分鐘至邊緣金黃、中間仍略軟，取出冷卻。'
+        ],
+        note: '冷藏時間越長，風味越豐富、擴散越少。可灑少許海鹽提味。'
+      },
+      en: {
+        name: 'Sourdough Discard Chocolate Chip Cookies',
+        titleFmt: (wt) => `Sourdough Discard Chocolate Chip Cookies (${wt}g discard)`,
+        ingredients: [
+          { name: 'Sourdough discard', base: 120, unit: 'g', type: 'weight' },
+          { name: 'Unsalted butter (room temp or melted)', base: 115, unit: 'g', type: 'weight' },
+          { name: 'Brown sugar', base: 140, unit: 'g', type: 'weight' },
+          { name: 'White sugar', base: 50, unit: 'g', type: 'weight' },
+          { name: 'Egg + yolk', base: 1, unit: 'egg + 1 yolk', type: 'egg', weightEach: 68 },
+          { name: 'Vanilla extract', base: 5, unit: 'g', type: 'weight' },
+          { name: 'All-purpose flour', base: 220, unit: 'g', type: 'weight' },
+          { name: 'Baking soda', base: 4, unit: 'g', type: 'weight' },
+          { name: 'Baking powder', base: 2, unit: 'g', type: 'weight' },
+          { name: 'Salt', base: 3, unit: 'g', type: 'weight' },
+          { name: 'Chocolate chips/chunks', base: 180, unit: 'g', type: 'weight' }
+        ],
+        steps: [
+          'Cream butter with brown and white sugars.',
+          'Beat in discard, egg, yolk, and vanilla.',
+          'Fold in flour, baking soda, baking powder, and salt until just combined.',
+          'Stir in chocolate chips.',
+          'Chill dough at least 1 hour (2-12 hours ideal).',
+          `Preheat oven to 180-190${DEG}C; portion into 40-50g balls on a baking sheet.`,
+          'Bake 12-15 minutes until edges are golden and centers stay slightly soft.'
+        ],
+        note: 'Longer chilling deepens flavor and reduces spread. Finish with flaky sea salt.'
+      }
+    },
+    pizza: {
+      baseDiscard: 150,
+      zh: {
+        name: '酸種披薩餅底',
+        titleFmt: (wt) => `酸種披薩餅底（使用 ${wt}g 棄種）`,
+        ingredients: [
+          { name: '酸種棄種', base: 150, unit: 'g', type: 'weight' },
+          { name: '高筋麵粉（或披薩粉）', base: 250, unit: 'g', type: 'weight' },
+          { name: '溫水', base: 110, unit: 'g', type: 'weight' },
+          { name: '橄欖油', base: 15, unit: 'g', type: 'weight' },
+          { name: '鹽', base: 6, unit: 'g', type: 'weight' },
+          { name: '砂糖或蜜糖（可選）', base: 5, unit: 'g', type: 'weight' },
+          { name: '速發乾酵母（若想快發可選）', base: 2, unit: 'g', type: 'weight' }
+        ],
+        steps: [
+          '將酸種棄種、溫水、橄欖油、糖及酵母（如使用）拌勻。',
+          '加入高筋麵粉及鹽，揉搓成光滑不黏手的麵團（約8-10分鐘）。',
+          '蓋上保鮮紙或濕布，室溫靜置鬆弛30-60分鐘（或冷藏發酵數小時增加風味）。',
+          '在撒少許麵粉或玉米粉的檯面上，用手輕壓拉開成圓形餅底（約8-10吋，視份量而定）。',
+          '移至烘焙紙、披薩石板或平底鑊上，塗上醬料及配料。',
+          `以高溫焗爐（約230-250${DEG}C）烤10-15分鐘至餅邊金黃起泡即可。`
+        ],
+        note: '純靠棄種發酵會較慢且餅底偏薄脆；若想餅邊更鬆厚，可加少量乾酵母或延長發酵時間。用披薩石板或平底鑊預熱烘烤效果更佳。'
+      },
+      en: {
+        name: 'Sourdough Discard Pizza Crust',
+        titleFmt: (wt) => `Sourdough Discard Pizza Crust (${wt}g discard)`,
+        ingredients: [
+          { name: 'Sourdough discard', base: 150, unit: 'g', type: 'weight' },
+          { name: 'Bread or pizza flour', base: 250, unit: 'g', type: 'weight' },
+          { name: 'Warm water', base: 110, unit: 'g', type: 'weight' },
+          { name: 'Olive oil', base: 15, unit: 'g', type: 'weight' },
+          { name: 'Salt', base: 6, unit: 'g', type: 'weight' },
+          { name: 'Sugar or honey (optional)', base: 5, unit: 'g', type: 'weight' },
+          { name: 'Instant yeast (optional for faster rise)', base: 2, unit: 'g', type: 'weight' }
+        ],
+        steps: [
+          'Stir together discard, warm water, olive oil, sugar, and yeast (if using).',
+          'Add flour and salt; knead 8-10 minutes until smooth and not sticky.',
+          'Cover and rest 30-60 minutes at room temp (or cold-ferment several hours).',
+          'Stretch on a lightly floured/cornmeal surface into an 8-10 inch round.',
+          'Transfer to parchment, a preheated pizza stone, or skillet; add sauce and toppings.',
+          `Bake at 230-250${DEG}C for 10-15 minutes until blistered and golden.`
+        ],
+        note: 'Discard alone yields a thinner, crisper crust. Add a pinch of yeast or ferment longer for a puffier rim.'
+      }
+    }
+  };
+
+  function applyStaticUiLanguage() {
+    const t = uiText[currentLang];
+    document.getElementById('sd-lang-zh').classList.toggle('active', currentLang === 'zh');
+    document.getElementById('sd-lang-en').classList.toggle('active', currentLang === 'en');
+
+    document.getElementById('sd-title').innerHTML = decodeEntities(t.title);
+    document.getElementById('sd-subtitle').textContent = decodeEntities(t.subtitle);
+    document.getElementById('sd-wt-label').textContent = decodeEntities(t.wtLabel);
+    document.getElementById('discard-wt').placeholder = decodeEntities(t.wtPlaceholder);
+    document.getElementById('sd-select-label').textContent = decodeEntities(t.selectLabel);
+    document.getElementById('sd-copy-btn').textContent = decodeEntities(t.copyBtn);
+    document.getElementById('sd-ing-heading').textContent = decodeEntities(t.ingHeading);
+    document.getElementById('sd-total-label').textContent = decodeEntities(t.totalLabel);
+    document.getElementById('sd-steps-heading').textContent = decodeEntities(t.stepsHeading);
+    document.getElementById('sd-footer').textContent = decodeEntities(t.footer);
+
+    const select = document.getElementById('recipe-select');
+    Array.from(select.options).forEach(opt => {
+      if (t.options[opt.value]) {
+        opt.textContent = decodeEntities(t.options[opt.value]);
+      }
+    });
+  }
+
+  window.syncDiscardFromInput = function() {
+    const raw = parseFloat(document.getElementById('discard-wt').value);
+    const val = isNaN(raw) || raw < 0 ? 0 : raw;
+    const slider = document.getElementById('discard-wt-slider');
+    const clamped = Math.max(25, Math.min(300, Math.round(val / 25) * 25));
+    slider.value = clamped;
+    document.getElementById('sd-wt-badge').textContent = `${val} g`;
+    window.generateBloggerRecipe();
+  };
+
+  window.syncDiscardFromSlider = function(sliderVal) {
+    const val = parseInt(sliderVal, 10) || 100;
+    document.getElementById('discard-wt').value = val;
+    document.getElementById('sd-wt-badge').textContent = `${val} g`;
+    window.generateBloggerRecipe();
+  };
+
+  window.setDiscardLanguage = function(lang) {
+    currentLang = lang === 'en' ? 'en' : 'zh';
+    applyStaticUiLanguage();
+    window.generateBloggerRecipe();
+  };
+
+  window.generateBloggerRecipe = function() {
+    const t = uiText[currentLang];
+    const rawWeight = parseFloat(document.getElementById('discard-wt').value);
+    const discardWeight = isNaN(rawWeight) || rawWeight <= 0 ? 0 : rawWeight;
+    const recipeKey = document.getElementById('recipe-select').value;
+
+    document.getElementById('sd-wt-badge').textContent = `${discardWeight} g`;
+
+    const recipeDef = sdRecipes[recipeKey];
+    const localized = recipeDef[currentLang] || recipeDef.zh;
+    const scale = discardWeight / recipeDef.baseDiscard;
+
+    const titleText = decodeEntities(localized.titleFmt(discardWeight));
+    document.getElementById('blog-title').textContent = titleText;
+
+    const ingList = document.getElementById('blog-ingredients');
+    ingList.innerHTML = '';
+    const copiedIngredients = [];
+    let totalWeight = 0;
+
+    localized.ingredients.forEach(item => {
+      let amountText;
+      if (item.type === 'egg') {
+        const eggs = discardWeight > 0 ? Math.max(1, Math.round(item.base * scale)) : 0;
+        amountText = `${eggs} ${item.unit}`;
+        totalWeight += eggs * (item.weightEach || 50);
+      } else {
+        const scaled = Math.round(item.base * scale * 10) / 10;
+        amountText = `${scaled} ${item.unit}`;
+        totalWeight += scaled;
+      }
+      const nameClean = decodeEntities(item.name);
+      const amountClean = decodeEntities(amountText);
+
+      const li = document.createElement('li');
+      const span = document.createElement('span');
+      const strong = document.createElement('strong');
+      span.textContent = nameClean;
+      strong.textContent = amountClean;
+      li.appendChild(span);
+      li.appendChild(strong);
+      ingList.appendChild(li);
+
+      copiedIngredients.push(`- ${nameClean}: ${amountClean}`);
+    });
+
+    const totalWeightText = `${Math.round(totalWeight)} g`;
+    document.getElementById('blog-total-weight').textContent = totalWeightText;
+
+    const stepsList = document.getElementById('blog-steps');
+    stepsList.innerHTML = '';
+    const copiedSteps = [];
+
+    localized.steps.forEach((step, idx) => {
+      const cleanStep = decodeEntities(step);
+      const li = document.createElement('li');
+      li.textContent = cleanStep;
+      stepsList.appendChild(li);
+      copiedSteps.push(`${idx + 1}. ${cleanStep}`);
+    });
+
+    const cleanNote = decodeEntities(localized.note);
+    document.getElementById('blog-note').textContent = decodeEntities(t.notePrefix) + cleanNote;
+
+    lastCopiedText = decodeEntities([
+      titleText,
+      '',
+      `${decodeEntities(t.copyIngredientsLabel)}:`,
+      ...copiedIngredients,
+      `${decodeEntities(t.copyTotalLabel)}: ${totalWeightText}`,
+      '',
+      `${decodeEntities(t.copyStepsLabel)}:`,
+      ...copiedSteps,
+      '',
+      `${decodeEntities(t.copyNoteLabel)}: ${cleanNote}`
+    ].join('\n'));
+  };
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = decodeEntities(text);
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  window.copyDiscardRecipe = function() {
+    if (!lastCopiedText) {
+      window.generateBloggerRecipe();
+    }
+    const textToCopy = decodeEntities(lastCopiedText);
+    if (!textToCopy) return;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textToCopy).catch(function() {
+        fallbackCopy(textToCopy);
+      });
+    } else {
+      fallbackCopy(textToCopy);
+    }
+
+    const btn = document.getElementById('sd-copy-btn');
+    const t = uiText[currentLang];
+    btn.textContent = decodeEntities(t.copiedBtn);
+    setTimeout(function() {
+      btn.textContent = decodeEntities(uiText[currentLang].copyBtn);
+    }, 2000);
+  };
+
+  applyStaticUiLanguage();
+  window.generateBloggerRecipe();
+})();
+</script>
+</div>[cite: 1]
